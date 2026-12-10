@@ -254,8 +254,8 @@ footer{
   <h1 class="page-title">Privacy Policy</h1>
   <div class="page-meta">
     <span>Effective: April 27, 2026</span>
-    <span>Last Updated: April 27, 2026</span>
-    <span>Controller: AICrownz LLC (CyberFreq)</span>
+    <span>Last Updated: December 10, 2026</span>
+    <span>Controller: Crownz Agency LLC (CyberFreq)</span>
     <span>Contact: <a href="mailto:aicrownzllc@gmail.com">aicrownzllc@gmail.com</a></span>
   </div>
 
@@ -264,7 +264,7 @@ footer{
     <h2>1. Overview</h2>
     <p>CyberFreq is a push-to-talk (PTT) voice communication app for verified Tesla vehicle owners. The app pairs to your Tesla, opens proximity-based voice channels with nearby drivers, and includes a community driver-rating system. This policy explains what data we collect, why, and your rights under GDPR (EU/EEA/UK residents), CCPA/CPRA (California residents), and Google Play's User Data policy.</p>
     <p><strong>We do not sell your data. We do not run ads. We do not use third-party analytics trackers.</strong></p>
-    <p>The data controller is <strong>AICrownz LLC</strong>, operating the CyberFreq service. Contact for any privacy matter: <a href="mailto:aicrownzllc@gmail.com">aicrownzllc@gmail.com</a>.</p>
+    <p>The data controller is <strong>Crownz Agency LLC</strong>, operating the CyberFreq service. Contact for any privacy matter: <a href="mailto:aicrownzllc@gmail.com">aicrownzllc@gmail.com</a>.</p>
 
     <h2>2. Data We Collect</h2>
 
@@ -360,26 +360,29 @@ footer{
       </thead>
       <tbody>
         <tr><td><strong>Tesla, Inc.</strong></td><td>Vehicle owner verification &amp; Fleet API (read-only)</td><td>OAuth identity tokens</td></tr>
-        <tr><td><strong>Stripe, Inc.</strong> (via ExtensionPay)</td><td>Premium subscription payments</td><td>Email, billing details (handled directly by Stripe; CyberFreq never sees card numbers). Stripe account: <code>acct_1TNLS2IUrGu95Vjv</code>.</td></tr>
-        <tr><td><strong>ExtensionPay</strong></td><td>Subscription/checkout flow that fronts Stripe</td><td>Email, subscription state</td></tr>
+        <tr><td><strong>Google LLC (Google Play Billing) / Apple Inc. (App Store)</strong></td><td>Premium subscription payments</td><td>Purchase and subscription status. Payment details are handled by Google or Apple; CyberFreq never sees your card number.</td></tr>
         <tr><td><strong>Render, Inc.</strong></td><td>Server hosting (API, WebSockets, SQLite)</td><td>All server-side data described in §2 is processed on Render infrastructure</td></tr>
         <tr><td><strong>Cloudflare, Inc.</strong></td><td>CDN, DNS, edge security for cyberfreq.app</td><td>Connection metadata (IP, user agent) for the marketing site and any edge-routed traffic</td></tr>
         <tr><td><strong>Anthropic, PBC</strong></td><td>AI moderation / "super-brain" classification of community reports</td><td>Anonymized text snippets from user-submitted reports (no identifiers attached)</td></tr>
         <tr><td><strong>OpenRouter</strong></td><td>Routing layer for the moderation/AI super-brain calls</td><td>Same anonymized content as Anthropic; OpenRouter relays the API call</td></tr>
         <tr><td><strong>Sentry</strong> (if enabled in a build)</td><td>Crash &amp; error reporting</td><td>Stack traces and device metadata; user identifiers are scrubbed where present</td></tr>
+        <tr><td><strong>Formsubmit (formsubmit.co)</strong></td><td>Sends us a notification when someone joins the website waitlist</td><td>Waitlist email address</td></tr>
+        <tr><td><strong>Google Fonts (Google LLC)</strong></td><td>Delivers the fonts used on cyberfreq.app</td><td>Your IP address and browser details when the site loads (no cookies)</td></tr>
         <tr><td><strong>Google Play / Google LLC</strong></td><td>App distribution &amp; install integrity</td><td>Standard Play Store install metadata governed by Google's policies</td></tr>
       </tbody>
     </table>
     <p>We do <strong>not</strong> share your data with data brokers, advertisers, or third-party analytics companies. We do not sell or "share" personal information for cross-context behavioral advertising as defined by CCPA/CPRA.</p>
     <p><strong>International transfers:</strong> Several sub-processors above are based in the United States. Where required, transfers from the EU/EEA/UK rely on Standard Contractual Clauses or equivalent safeguards published by each provider.</p>
 
-    <h2>5. Cookies &amp; Tracking</h2>
-    <p>CyberFreq is a mobile app. We do not use web cookies. On-device, we store:</p>
+    <h2>5. Website, Waitlist, Cookies &amp; Tracking</h2>
+    <p><strong>Waitlist.</strong> If you join the waitlist on cyberfreq.app, we collect your email address, the time you signed up, your browser's user-agent string, and the page that referred you. We store this with Cloudflare and receive a notification through Formsubmit. We use it only to tell you about CyberFreq's launch and related updates. Every email includes a way to unsubscribe, and you can ask us to delete your entry at any time. We delete waitlist entries no later than 12 months after the launch they were collected for. Legal basis (GDPR): your consent, which you can withdraw at any time.</p>
+    <p><strong>Cookies.</strong> The website does not use advertising or analytics cookies. Our security provider, Cloudflare, may set strictly necessary security cookies. Fonts load from Google Fonts. Details are in our <a href="/cookies/">Cookie Policy</a>.</p>
+    <p><strong>In the app,</strong> we store on your device:</p>
     <ul>
       <li>A session token (encrypted, local storage) — used only to maintain your logged-in state.</li>
       <li>App preferences (e.g., channel radius setting) — local only, never synced.</li>
     </ul>
-    <p>No cross-app tracking. No advertising identifiers.</p>
+    <p>No cross-app tracking. No advertising identifiers. We honor Global Privacy Control browser signals.</p>
 
     <h2>6. Your Rights</h2>
 
@@ -426,13 +429,7 @@ footer{
     <p>CyberFreq is not directed at users under 18. We do not knowingly collect data from minors. If you believe a minor has created an account, contact <a href="mailto:aicrownzllc@gmail.com">aicrownzllc@gmail.com</a> and we will delete it promptly.</p>
 
     <h2>9. Security</h2>
-    <p>We implement:</p>
-    <ul>
-      <li>TLS 1.3 in transit</li>
-      <li>AES-256 encryption at rest for account data</li>
-      <li>OAuth tokens stored with PKCE flow — never exposed server-side</li>
-      <li>Hashed VIN identifiers (SHA-256 + salt)</li>
-    </ul>
+    <p>We use reasonable safeguards designed to protect your data, including encryption in transit (HTTPS/TLS), access controls on our servers, storing VINs only in hashed form, and collecting as little data as we can.</p>
     <p>No security system is perfect. If you discover a vulnerability, please disclose responsibly to <a href="mailto:aicrownzllc@gmail.com">aicrownzllc@gmail.com</a>.</p>
 
     <h2>10. Changes to This Policy</h2>
