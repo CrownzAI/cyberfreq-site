@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<!-- Security: GitHub Pages cannot send security headers, so the policy is set here and assets/guard.js blocks framing. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'self'; object-src 'none'; connect-src https://formsubmit.co https://cyberfreq-waitlist.brandlens.workers.dev; form-action https://cyberfreq-waitlist.brandlens.workers.dev">
+<script src="/assets/guard.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CyberFreq — Push-to-Talk for Tesla Drivers</title>
 <meta name="description" content="CyberFreq — proximity push-to-talk for verified Tesla drivers. Tesla Fleet API approved. Patent-pending. Available on Google Play.">
@@ -965,14 +968,13 @@ footer{
     <!-- iOS waitlist — dual submit: Formsubmit email + Google Sheet storage -->
     <div style="margin-top:32px;padding:24px 28px;border-radius:12px;border:1px solid var(--border);background:rgba(23,28,34,0.7);display:inline-block;text-align:left;max-width:420px;width:100%">
       <div class="font-tech" style="font-size:11px;color:var(--mute);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:12px">iOS Waitlist</div>
-      <!-- no-JS fallback: native POST to Formsubmit -->
+      <!-- no-JS fallback: native POST to the waitlist worker (no personal email in the page) -->
       <form id="waitlistForm"
-        action="https://formsubmit.co/aicrownzllc@gmail.com"
+        action="https://cyberfreq-waitlist.brandlens.workers.dev"
         method="POST"
         style="display:flex;gap:8px;flex-wrap:wrap">
-        <input type="hidden" name="_captcha" value="false">
-        <input type="hidden" name="_subject" value="CyberFreq iOS Waitlist — new signup">
-        <input type="hidden" name="_next" value="https://cyberfreq.app/#signup">
+        <!-- Spam trap: hidden from people; bots that fill it are ignored by the worker. -->
+        <input type="text" name="company" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <input type="email" name="email" placeholder="your@email.com" required
           style="flex:1;min-width:180px;padding:11px 14px;border-radius:8px;border:1px solid var(--border);background:rgba(255,255,255,0.05);color:var(--text);font-size:14px;outline:none;font-family:'Inter',sans-serif"
           onfocus="this.style.borderColor='var(--cyan)'" onblur="this.style.borderColor='var(--border)'">
@@ -1059,7 +1061,8 @@ document.getElementById('waitlistForm').addEventListener('submit', function(e) {
     body: JSON.stringify({
       email: email,
       user_agent: navigator.userAgent,
-      referrer: document.referrer || 'direct'
+      referrer: document.referrer || 'direct',
+      company: (this.querySelector('[name="company"]') || {}).value || ''
     }),
     keepalive: true
   }).catch(function() {});
